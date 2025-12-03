@@ -746,5 +746,6 @@
   "Your HTML content has been published. You can access it via the link below.": "Ditt HTML-innehåll har publicerats. Du kan komma åt det via länken nedan.",
   "Your license has expired.": "Din licens har gått ut.",
   "Your license has expired. Please check your subscription or purchase a new one.": "Din licens har gått ut. Vänligen kontrollera din prenumeration eller köp en ny.",
-  "Your rating on the App Store would help make Chatbox even better!": "Din betyg på App Store hjälper till att göra Chatbox ännu bättre!"
+  "Your rating on the App Store would help make Chatbox even better!": "Din betyg på App Store hjälper till att göra Chatbox ännu bättre!",
+  "memorylake": "MemoryLake erbjuder ett OpenAI-kompatibelt /v1-API för modeller och chatt."
 }

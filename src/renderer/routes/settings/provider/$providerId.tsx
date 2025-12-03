@@ -406,6 +406,7 @@ function ProviderSettings({ providerId }: { providerId: string }) {
           ModelProviderEnum.Gemini,
           ModelProviderEnum.Ollama,
           ModelProviderEnum.LMStudio,
+          ModelProviderEnum.MemoryLake,
           '',
         ].includes(baseInfo.id) && (
           <Stack gap="xxs">
@@ -426,9 +427,13 @@ function ProviderSettings({ providerId }: { providerId: string }) {
               />
             </Flex>
             <Text span size="xs" flex="0 1 auto" c="chatbox-secondary">
-              {[ModelProviderEnum.OpenAI, ModelProviderEnum.Ollama, ModelProviderEnum.LMStudio, ''].includes(
-                baseInfo.id
-              )
+              {[
+                ModelProviderEnum.OpenAI,
+                ModelProviderEnum.Ollama,
+                ModelProviderEnum.LMStudio,
+                ModelProviderEnum.MemoryLake,
+                '',
+              ].includes(baseInfo.id)
                 ? normalizeOpenAIApiHostAndPath({
                     apiHost: providerSettings?.apiHost || baseInfo.defaultSettings?.apiHost,
                   }).apiHost +
@@ -527,8 +532,8 @@ function ProviderSettings({ providerId }: { providerId: string }) {
           </>
         )}
 
-        {/* useProxy for Ollama */}
-        {baseInfo.id === ModelProviderEnum.Ollama && (
+        {/* useProxy for providers with proxy support */}
+        {[ModelProviderEnum.Ollama, ModelProviderEnum.MemoryLake].includes(baseInfo.id) && (
           <Switch
             label={t('Improve Network Compatibility')}
             checked={providerSettings?.useProxy || false}

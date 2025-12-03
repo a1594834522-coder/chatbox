@@ -26,6 +26,7 @@ import OpenAIResponsesSettingUtil from './openai-responses-setting-util'
 import OpenAISettingUtil from './openai-setting-util'
 import PerplexitySettingUtil from './perplexity-setting-util'
 import SiliconFlowSettingUtil from './siliconflow-setting-util'
+import MemoryLakeSettingUtil from './memorylake-setting-util'
 import VolcEngineSettingUtil from './volcengine-setting-util'
 import XAISettingUtil from './xai-setting-util'
 
@@ -45,6 +46,7 @@ export function getModelSettingUtil(
     [ModelProviderEnum.OpenAIResponses]: OpenAIResponsesSettingUtil,
     [ModelProviderEnum.DeepSeek]: DeepSeekSettingUtil,
     [ModelProviderEnum.SiliconFlow]: SiliconFlowSettingUtil,
+    [ModelProviderEnum.MemoryLake]: MemoryLakeSettingUtil,
     [ModelProviderEnum.VolcEngine]: VolcEngineSettingUtil,
     [ModelProviderEnum.MistralAI]: MistralAISettingUtil,
     [ModelProviderEnum.LMStudio]: LMStudioSettingUtil,

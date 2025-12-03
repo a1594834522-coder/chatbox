@@ -746,5 +746,6 @@
   "Your HTML content has been published. You can access it via the link below.": "Votre contenu HTML a été publié. Vous pouvez y accéder via le lien ci-dessous.",
   "Your license has expired.": "Votre licence a expiré.",
   "Your license has expired. Please check your subscription or purchase a new one.": "Votre licence a expiré. Veuillez vérifier votre abonnement ou en acheter un nouveau.",
-  "Your rating on the App Store would help make Chatbox even better!": "Votre note sur l'App Store aidera à rendre Chatbox encore meilleur!"
+  "Your rating on the App Store would help make Chatbox even better!": "Votre note sur l'App Store aidera à rendre Chatbox encore meilleur!",
+  "memorylake": "MemoryLake fournit une API /v1 pour modèles et discussions compatible avec OpenAI."
 }

@@ -25,6 +25,7 @@ import Ollama from './ollama'
 import OpenAI from './openai'
 import OpenRouter from './openrouter'
 import Perplexity from './perplexity'
+import MemoryLake from './memorylake'
 import SiliconFlow from './siliconflow'
 import type { ModelInterface } from './types'
 import VolcEngine from './volcengine'
@@ -225,6 +226,21 @@ export function getModel(
         dependencies
       )
 
+    case ModelProviderEnum.MemoryLake:
+      return new MemoryLake(
+        {
+          apiKey: providerSetting.apiKey || '',
+          apiHost: formattedApiHost,
+          model,
+          temperature: settings.temperature,
+          topP: settings.topP,
+          maxOutputTokens: settings.maxTokens,
+          stream: settings.stream,
+          useProxy: providerSetting.useProxy,
+        },
+        dependencies
+      )
+
     case ModelProviderEnum.OpenRouter:
       return new OpenRouter(
         {
@@ -403,6 +419,7 @@ export const aiProviderNameHash: Record<ModelProvider, string> = {
   [ModelProviderEnum.Perplexity]: 'Perplexity API',
   [ModelProviderEnum.XAI]: 'xAI API',
   [ModelProviderEnum.OpenRouter]: 'OpenRouter API',
+  [ModelProviderEnum.MemoryLake]: 'MemoryLake API',
   [ModelProviderEnum.Custom]: 'Custom Provider',
 }
 
@@ -451,6 +468,11 @@ export const AIModelProviderMenuOptionList = [
   {
     value: ModelProviderEnum.SiliconFlow,
     label: aiProviderNameHash[ModelProviderEnum.SiliconFlow],
+    disabled: false,
+  },
+  {
+    value: ModelProviderEnum.MemoryLake,
+    label: aiProviderNameHash[ModelProviderEnum.MemoryLake],
     disabled: false,
   },
   {

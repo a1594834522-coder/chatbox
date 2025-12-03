@@ -253,6 +253,45 @@ export const SystemProviders: ProviderBaseInfo[] = [
     },
   },
   {
+    id: ModelProviderEnum.MemoryLake,
+    name: 'MemoryLake',
+    type: ModelProviderType.OpenAI,
+    description: 'memorylake',
+    urls: {
+      website: 'https://memorylake.ai',
+    },
+    defaultSettings: {
+      apiHost: 'https://api.memorylake.ai/v1',
+      models: [
+        {
+          modelId: 'gpt-4o',
+          capabilities: ['tool_use', 'reasoning'],
+          contextWindow: 500_000,
+        },
+        {
+          modelId: 'gpt-4o-mini',
+          capabilities: ['tool_use', 'reasoning'],
+          contextWindow: 500_000,
+        },
+        {
+          modelId: 'gpt-5',
+          capabilities: ['tool_use', 'reasoning'],
+          contextWindow: 500_000,
+        },
+        {
+          modelId: 'grok-4',
+          capabilities: ['tool_use', 'reasoning'],
+          contextWindow: 2_000_000,
+        },
+        {
+          modelId: 'grok-4-fast-non-reasoning',
+          capabilities: ['tool_use'],
+          contextWindow: 2_000_000,
+        },
+      ],
+    },
+  },
+  {
     id: ModelProviderEnum.OpenAIResponses,
     name: 'OpenAI (Responses)',
     type: ModelProviderType.OpenAIResponses,
